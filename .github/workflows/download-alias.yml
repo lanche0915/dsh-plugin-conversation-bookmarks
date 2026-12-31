@@ -1,0 +1,97 @@
+name: 固定最新版下载地址
+
+on:
+  release:
+    types: [published, released, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: download-alias-${{ github.event.release.id || 'latest' }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || (!github.event.release.prerelease && !github.event.release.draft)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: 校验正式版附件并添加固定文件名
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ github.event.release.id || 'latest' }}
+        shell: python
+        run: |
+          import hashlib
+          import json
+          import os
+          import re
+          import time
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          api = f"https://api.github.com/repos/{repo}/releases/"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json"}
+
+          def get_release(key):
+              with urlopen(Request(api + key, headers=headers), timeout=45) as response:
+                  return json.load(response)
+
+          release = get_release(os.environ["RELEASE_ID"])
+          if release["draft"] or release["prerelease"]:
+              raise SystemExit(0)
+          rid = str(release["id"])
+          # 原附件保留版本号，项目集只使用固定名。
+          rules = {
+              "dsh-plugin-conversation-bookmarks.zip": r"dsh-plugin-conversation-bookmarks-v?\d+(?:\.\d+)*\.zip",
+          }
+
+          def publish(src, alias):
+              if not (src.get("digest") or "").startswith("sha256:"):
+                  raise RuntimeError("原附件缺少 SHA-256，暂停复制")
+              # 公开下载地址不携带仓库令牌。只校验字节，不执行安装包。
+              with urlopen(src["browser_download_url"], timeout=120) as response:
+                  data = response.read()
+              digest = "sha256:" + hashlib.sha256(data).hexdigest()
+              if len(data) != src["size"] or digest != src["digest"]:
+                  raise RuntimeError("下载内容与发布记录不一致")
+              endpoint = f"https://uploads.github.com/repos/{repo}/releases/{rid}/assets?"
+              request = Request(endpoint + urlencode({"name": alias}), data=data,
+                                headers={**headers, "Content-Type": src["content_type"]})
+              with urlopen(request, timeout=180) as response:
+                  result = json.load(response)
+              if result["state"] != "uploaded" or result["size"] != len(data) or result["digest"] != digest:
+                  raise RuntimeError(f"{alias} 上传校验失败")
+              print(f"{alias} 已就绪，{digest}", flush=True)
+
+          # 兼容先发布、随后上传附件的流程。已上传的文件不会被覆盖。
+          pending = dict(rules)
+          for attempt in range(16):
+              if attempt:
+                  time.sleep(20)
+                  release = get_release(rid)
+              if release["draft"] or release["prerelease"]:
+                  raise SystemExit(0)
+              assets = {a["name"]: a for a in release["assets"]
+                        if a["state"] == "uploaded" and a["size"] > 0}
+              for alias, pattern in list(pending.items()):
+                  sources = [a for name, a in assets.items() if re.fullmatch(pattern, name, re.I)]
+                  if len(sources) > 1:
+                      raise RuntimeError(f"{alias} 匹配到多个原包，暂停处理")
+                  if alias in assets:
+                      if sources and assets[alias].get("digest") != sources[0].get("digest"):
+                          raise RuntimeError(f"{alias} 与原包内容不同，保留已有附件，请检查")
+                      print(f"{alias} 已存在，跳过")
+                  elif sources:
+                      publish(sources[0], alias)
+                  else:
+                      continue
+                  del pending[alias]
+              if not pending:
+                  break
+          if pending:
+              raise RuntimeError("请补齐原版附件并重新运行工作流：" + ", ".join(pending))
