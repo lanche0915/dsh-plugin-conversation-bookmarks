@@ -1,7 +1,7 @@
 <h1 align="center"><img src="assets/cover.png" alt="DSH 对话标记 · 再长的对话，也能回到那一句。" width="100%"></h1>
 
 <p align="center">
-  <strong><a href="https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/download/v1.0.1/dsh-plugin-conversation-bookmarks-1.0.1.zip">⬇ 下载 v1.0.1 安装包</a></strong>　 ·　 <a href="#install">三步安装</a>　 ·　 <a href="GUIDE.md">使用手册</a>　 ·　 <a href="https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/issues">反馈问题</a>
+  <strong><a href="https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/download/v1.3.1/dsh-plugin-conversation-bookmarks-1.3.1.zip">⬇ 下载 v1.3.1 安装包</a></strong>　 ·　 <a href="#install">三步安装</a>　 ·　 <a href="GUIDE.md">使用手册</a>　 ·　 <a href="https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/issues">反馈问题</a>
 </p>
 
 **DSH 对话标记** 是一款为 DeepSeek Harness 制作的第三方原生插件。读到值得留住的一句话，选中它，写下你为什么在意。下次准备汇报，点一下摘录，就能打开当时的对话，回到原文。
@@ -9,6 +9,8 @@
 ![操作演示。选择一句回答、切换高亮颜色、写下想法，从全部对话跳回另一段原文，最后导出 Markdown。](assets/demo.gif)
 
 <p align="center"><sub>16 秒操作演示 · DSH 0.4.0-rc.2 Web 版 · 使用模拟对话</sub>　<a href="assets/sample.md">查看这次演示导出的笔记 ↗</a></p>
+
+**1.3.1 更新**　标记面板会显示在固定按钮上方。同一轮对话里的文字和截图可以一起折叠，多图预览支持方向键翻页。
 
 ## 把一句话变成一条有来处的笔记
 
@@ -34,7 +36,7 @@
 
 ## 三步安装
 
-**1 · 下载并解压**　[下载 dsh-plugin-conversation-bookmarks-1.0.1.zip](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/download/v1.0.1/dsh-plugin-conversation-bookmarks-1.0.1.zip)，解压到准备长期保留的文件夹。请选发布页中这个带版本号的附件，GitHub 自动生成的 `Source code` 压缩包只包含项目介绍和演示文件。
+**1 · 下载并解压**　[下载 dsh-plugin-conversation-bookmarks-1.3.1.zip](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/download/v1.3.1/dsh-plugin-conversation-bookmarks-1.3.1.zip)，解压到准备长期保留的文件夹。请选发布页中这个带版本号的附件，GitHub 自动生成的 `Source code` 压缩包只包含项目介绍和演示文件。
 
 **2 · 添加本地插件**　进入解压后能直接看到 `package.json` 的那一层文件夹，复制地址栏里的完整路径。打开 DeepSeek Harness，依次点 **插件 → 添加插件**，把路径粘贴进输入框。
 
@@ -66,15 +68,15 @@
 在下载目录中打开 PowerShell，运行以下命令。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dsh-plugin-conversation-bookmarks-1.0.1.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dsh-plugin-conversation-bookmarks-1.3.1.zip
 ```
 
-v1.0.1 安装包的 SHA-256 为 `e02a8aeadd3e3e51460abd92321cdc07bb77a7b7ee059a67b288aa50e7411d70`。
+v1.3.1 安装包的 SHA-256 为 `866c70e1910f00b23cea92289b6aa758f3e7d61cdea3fcf904ab12b08eff40dc`。
 
 </details>
 
 ---
 
-**兰彻** · [版本说明](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/tag/v1.0.1) · [第三方许可](THIRD-PARTY.md) · [DeepSeek Harness 官网](https://www.deepseek.com/zh/harness/)
+**兰彻** · [版本说明](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/tag/v1.3.1) · [第三方许可](THIRD-PARTY.md) · [DeepSeek Harness 官网](https://www.deepseek.com/zh/harness/)
 
 本项目由社区作者独立维护。此仓库提供使用文档和演示，安装包通过 Releases 发布。插件自有代码保留权利，未采用开源许可证。第三方组件沿用各自的许可。
