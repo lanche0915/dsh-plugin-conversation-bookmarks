@@ -43,6 +43,6 @@ dsh plugin --profile desktop add "link:$((Get-Location).Path)"
 
 ## 发布信息
 
-本包已构建完成，直接按上文安装即可。清单中的开发命令仅供源码工程使用。原作者保留自有代码的权利，本版本未采用开源许可证。截图组件 html2canvas-pro 的 MIT 许可见 [THIRD-PARTY.md](./THIRD-PARTY.md)。
+本包已构建完成，直接按上文安装即可。清单中的开发命令仅供源码工程使用。个人和企业内部可免费使用，官方包仅分享链接。详见[插件免费使用条款](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/blob/main/LICENSE)。截图组件 html2canvas-pro 的 MIT 许可见 [THIRD-PARTY.md](./THIRD-PARTY.md)。
 
 [项目主页](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks) · [反馈问题](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/issues)

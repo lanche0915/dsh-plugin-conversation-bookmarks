@@ -79,4 +79,8 @@ v1.3.1 安装包的 SHA-256 为 `866c70e1910f00b23cea92289b6aa758f3e7d61cdea3fcf
 
 **兰彻** · [版本说明](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/tag/v1.3.1) · [第三方许可](THIRD-PARTY.md) · [DeepSeek Harness 官网](https://www.deepseek.com/zh/harness/)
 
-本项目由社区作者独立维护。此仓库提供使用文档和演示，安装包通过 Releases 发布。插件自有代码保留权利，未采用开源许可证。第三方组件沿用各自的许可。
+## 插件使用与授权
+
+**个人和企业内部均可免费安装、使用。** 分享时请发[官方发布页](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/latest)，请勿转载 ZIP。公开仓库提供说明与演示，插件开发源码未公开。允许学习已公开部分、修改自用，不授权散布改版或将插件集成到商业产品。商业合作须事先取得书面授权。
+
+[软件许可全文](./LICENSE) · [商业授权](./COMMERCIAL.md) · [素材许可](./ASSETS-LICENSE.md) · [第三方组件](./THIRD-PARTY.md)
