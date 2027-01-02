@@ -89,7 +89,7 @@
 Get-FileHash -Algorithm SHA256 -LiteralPath .\dsh-plugin-conversation-bookmarks-1.4.0.zip
 ```
 
-v1.4.0 安装包的 SHA-256 为 `6aeb5fed7be189d1eb56e5a13a7b856ec003fc7745788b48f1166e0f618c6492`。
+v1.4.0 安装包的 SHA-256 为 `30238f65fb0cc2f461b3001b65d2b9873e5b74791991abd3b4e5de7340781058`。
 
 </details>
 
