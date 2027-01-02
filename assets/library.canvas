@@ -1,0 +1,100 @@
+{
+  "nodes": [
+    {
+      "id": "a",
+      "type": "text",
+      "x": 92,
+      "y": 70,
+      "width": 208,
+      "height": 113,
+      "color": "5",
+      "text": "晚自习一到七点，靠窗的座位就坐满了。"
+    },
+    {
+      "id": "b",
+      "type": "text",
+      "x": 92,
+      "y": 262,
+      "width": 208,
+      "height": 113,
+      "color": "6",
+      "text": "同一时间，楼上的阅览室还有不少空位。"
+    },
+    {
+      "id": "c",
+      "type": "text",
+      "x": 427,
+      "y": 165,
+      "width": 225,
+      "height": 113,
+      "color": "3",
+      "text": "真的缺座位吗？也许大家只是看不到哪里有空位。"
+    },
+    {
+      "id": "d",
+      "type": "text",
+      "x": 777,
+      "y": 70,
+      "width": 208,
+      "height": 113,
+      "color": "4",
+      "text": "连续一周，每晚七点记录各楼层的空座数。"
+    },
+    {
+      "id": "e",
+      "type": "text",
+      "x": 777,
+      "y": 262,
+      "width": 208,
+      "height": 113,
+      "color": "2",
+      "text": "在一楼入口放一块分层余座牌，试用一周。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "link0",
+      "fromNode": "a",
+      "toNode": "c",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "label": "现象",
+      "color": "5"
+    },
+    {
+      "id": "link1",
+      "fromNode": "b",
+      "toNode": "c",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "label": "线索",
+      "color": "6"
+    },
+    {
+      "id": "link2",
+      "fromNode": "c",
+      "toNode": "d",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "label": "验证",
+      "color": "4"
+    },
+    {
+      "id": "link3",
+      "fromNode": "c",
+      "toNode": "e",
+      "fromSide": "right",
+      "toSide": "left",
+      "fromEnd": "none",
+      "toEnd": "arrow",
+      "label": "试行",
+      "color": "2"
+    }
+  ]
+}

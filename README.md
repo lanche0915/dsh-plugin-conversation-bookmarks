@@ -1,26 +1,36 @@
 <h1 align="center"><img src="assets/cover.png" alt="DSH 对话标记 · 再长的对话，也能回到那一句。" width="100%"></h1>
 
 <p align="center">
-  <strong><a href="https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/download/v1.3.1/dsh-plugin-conversation-bookmarks-1.3.1.zip">⬇ 下载 v1.3.1 安装包</a></strong>　 ·　 <a href="#install">三步安装</a>　 ·　 <a href="GUIDE.md">使用手册</a>　 ·　 <a href="https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/issues">反馈问题</a>
+  <strong><a href="https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/latest/download/dsh-plugin-conversation-bookmarks.zip">↓ 下载 DSH 对话标记 1.4.0</a></strong>　 ·　 <a href="#install">三步安装</a>　 ·　 <a href="GUIDE.md">使用手册</a>　 ·　 <a href="https://github.com/lanche0915/conversation-bookmarks">Codex 和 ZCode 版</a>
 </p>
 
-**DSH 对话标记** 是一款为 DeepSeek Harness 制作的第三方原生插件。读到值得留住的一句话，选中它，写下你为什么在意。下次准备汇报，点一下摘录，就能打开当时的对话，回到原文。
+**给 DeepSeek Harness 的长对话加一层可回看的笔记。** 选中一句话，写下为什么在意。下次点摘录回到原文，或把几轮回答里的线索摆到同一张白板上。
 
-![操作演示。选择一句回答、切换高亮颜色、写下想法，从全部对话跳回另一段原文，最后导出 Markdown。](assets/demo.gif)
+## 新增「整理思绪」· 从两句摘录到一个可验证的猜想
 
-<p align="center"><sub>16 秒操作演示 · DSH 0.4.0-rc.2 Web 版 · 使用模拟对话</sub>　<a href="assets/sample.md">查看这次演示导出的笔记 ↗</a></p>
+![在整理思绪里，把图书馆的两条观察连到一个猜想，再分出验证方法和试行方案。](assets/board.png)
 
-**1.3.1 更新**　标记面板会显示在固定按钮上方。同一轮对话里的文字和截图可以一起折叠，多图预览支持方向键翻页。
+“靠窗的座位坐满了”和“楼上还有不少空位”分散在两轮回答里。标记这两句话，打开「整理思绪」，它们就成了两张独立卡片。再补一张自己的猜想，拖线连到验证方法。**原文和标记都保持原样。**
 
-## 把一句话变成一条有来处的笔记
+- **手动画关系。** 双击空白新建，拖动卡片边缘的圆点连线。实线、虚线、单向和双向箭头都能选。也能框选、分组、改色、撤销和重做。
+- **离线也能画。** 点右侧书签 → 底部齿轮 →「功能指南」。启用整理思绪后可仅存当前客户端，或在支持目录授权的窗口选择文件夹。
+- **交给 Obsidian 继续编辑。** 授权仓库根目录后，双方可以读写同一份 `.canvas`。新建目录需先在 Obsidian 中打开一次。如果窗口不支持目录授权，可从画布右上角导出文件。
 
-| 你想做什么 | 在对话里这样做 |
+[下载示例白板](https://raw.githubusercontent.com/lanche0915/dsh-plugin-conversation-bookmarks/main/assets/library.canvas) · [存储与接入说明](GUIDE.md#整理思绪与-obsidian) · [查看 1.4.0 发布说明](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/tag/v1.4.0)
+
+## 回到原文，也带走当时的想法
+
+![选中文字，切换高亮颜色，写下想法，跨对话跳回原文，再导出 Markdown](assets/demo.gif)
+
+<p align="center"><sub>16 秒演示 · 使用模拟对话，展示早期版本的标记和导出流程</sub>　<a href="assets/sample.md">查看演示导出的笔记 ↗</a></p>
+
+| 想做什么 | 在对话里这样做 |
 | --- | --- |
-| 🟡 留住一句结论 | 选中文字，点书签。七色高亮可以区分结论、疑问和待办。想保留上下文，点「标记这段」。 |
-| 💡 记住当时的想法 | 点灯泡写批注，按 Enter 保存。重新选中高亮的部分，还能把冗长的插句省略掉。 |
-| 🔖 找回另一次讨论 | 点右侧书签，切到「全部对话」，点摘录就能跨会话定位。旧消息按需加载，滚动鼠标可中止。 |
-| 📷 连图一起带走 | 在面板设置里开启框选截图，同一条标记可追加多张图，支持预览、缩放和另存 PNG。 |
-| 📝 整理到 Obsidian | 选择当前或全部对话，点「保存为 Markdown」。原文、想法和内嵌图片按对话分组，保存在同一份文件里。 |
+| 留住一句结论 | 选中文字，点书签。用七种颜色区分结论、疑问和待办。需要上下文时，点「标记这段」。 |
+| 记住自己的判断 | 点灯泡写想法。再次选中高亮里的插句，可用「省略」精简摘录。 |
+| 回到另一次讨论 | 在「全部对话」里点摘录，自动打开原会话并加载历史。按轮折叠，或点顶部白色拉手回到第一轮。 |
+| 让图表跟着原话走 | 打开框选截图，一条摘录可以追加多张图。预览时按方向键翻页。 |
+| 带走一份完整笔记 | 点「保存为 Markdown」，让摘录、想法和内嵌图片按对话分组，放进同一份文件。 |
 
 <details>
 <summary><strong>查看截图功能</strong> · 从框选到保存</summary>
@@ -36,7 +46,7 @@
 
 ## 三步安装
 
-**1 · 下载并解压**　[下载 dsh-plugin-conversation-bookmarks-1.3.1.zip](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/download/v1.3.1/dsh-plugin-conversation-bookmarks-1.3.1.zip)，解压到准备长期保留的文件夹。请选发布页中这个带版本号的附件，GitHub 自动生成的 `Source code` 压缩包只包含项目介绍和演示文件。
+**1 · 下载并解压**　[下载 dsh-plugin-conversation-bookmarks-1.4.0.zip](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/download/v1.4.0/dsh-plugin-conversation-bookmarks-1.4.0.zip)，解压到准备长期保留的文件夹。带版本号和不带版本号的插件 ZIP 内容相同，任选一个即可。GitHub 自动生成的 `Source code` 压缩包只包含项目介绍和演示文件。
 
 **2 · 添加本地插件**　进入解压后能直接看到 `package.json` 的那一层文件夹，复制地址栏里的完整路径。打开 DeepSeek Harness，依次点 **插件 → 添加插件**，把路径粘贴进输入框。
 
@@ -56,8 +66,8 @@
 
 ## 使用前了解这三点
 
-- **兼容性**　已在 Windows 桌面版 DSH `0.4.0-rc.2` 和 Web 版 `0.4.0-rc.1 / rc.2` 验证。无需另开调试端口或启动独立助手。其他版本尚未验证。
-- **本地存储**　插件自身不调用模型。标记与截图保存在当前客户端或浏览器中，设备之间不会自动同步。清除应用数据前请导出。导出的 Markdown 用于阅读，无法直接导回。分享前请检查里面的原文和截图。
+- **兼容性**　1.4.0 已在 DSH `0.4.0-rc.2` Windows 桌面版和 Web 版用模拟对话测试。无需另开调试端口或启动独立助手。其他版本尚未验证。
+- **本地存储**　插件自身不调用模型。标记与截图保存在当前客户端或浏览器中，设备之间不会自动同步。清除应用数据前请导出笔记和白板。直接保存到仓库的白板可能随仓库同步。导出的 Markdown 用于阅读，无法直接导回。分享前请检查里面的原文和截图。
 - **定位范围**　支持主对话中能引用的正文。正在生成的回复、侧栏嵌套对话和跨消息选区暂不支持。原文变更或删除后可能无法定位。截图由页面渲染生成，外部图片、视频或复杂排版可能显示不全。
 
 <details>
@@ -68,16 +78,16 @@
 在下载目录中打开 PowerShell，运行以下命令。
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath .\dsh-plugin-conversation-bookmarks-1.3.1.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath .\dsh-plugin-conversation-bookmarks-1.4.0.zip
 ```
 
-v1.3.1 安装包的 SHA-256 为 `866c70e1910f00b23cea92289b6aa758f3e7d61cdea3fcf904ab12b08eff40dc`。
+v1.4.0 安装包的 SHA-256 为 `6aeb5fed7be189d1eb56e5a13a7b856ec003fc7745788b48f1166e0f618c6492`。
 
 </details>
 
 ---
 
-**兰彻** · [版本说明](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/tag/v1.3.1) · [第三方许可](THIRD-PARTY.md) · [DeepSeek Harness 官网](https://www.deepseek.com/zh/harness/)
+**兰彻** · [版本说明](https://github.com/lanche0915/dsh-plugin-conversation-bookmarks/releases/tag/v1.4.0) · [第三方许可](THIRD-PARTY.md) · [DeepSeek Harness 官网](https://www.deepseek.com/zh/harness/)
 
 ## 插件使用与授权
 
